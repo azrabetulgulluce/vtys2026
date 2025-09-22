@@ -1,0 +1,97 @@
+create database eticaret;
+use eticaret;
+
+create table users(
+    id int identity(1,1) not null primary key,
+    username nvarchar(100),
+    password_ nvarchar(100),
+    namesurname nvarchar(100),
+    email nvarchar(100),
+    gender char(1),
+    birtdate date,
+    createddata date,
+    telnr1 int,
+    telnr2 int
+);
+
+create table adress(
+    id int identity(1,1) primary key,
+    userid int,
+    countryid int,
+    cityid int,
+    townid int,
+    districtid int,
+    postalcode int,
+    adresstext nvarchar(100),
+    foreign key (userid) references users(id)
+);
+
+create table orders(
+    id int identity(1,1) not null primary key,                               
+    date_ date,
+    totalprice float,
+    status_ nvarchar(50),                             
+    addressed nvarchar(250),   
+    userid int,
+    addressid int,
+    foreign key (userid) references users(id),
+    foreign key (addressid) references adress(id)
+);
+
+create table items(
+    id int identity(1,1) primary key,
+    itemcode nvarchar(50),
+    itemname nvarchar(100),
+    unitprice float,
+    category1 nvarchar(50),
+    category2 nvarchar(50),
+    category3 nvarchar(50),
+    category4 nvarchar(50),
+    brand nvarchar(50)
+);
+
+create table orderdetails(
+    id int identity(1,1) primary key,
+    orderid int,
+    itemid int,
+    amount int,
+    unitprice float,
+    linetotal float,
+    foreign key (orderid) references orders(id),
+    foreign key (itemid) references items(id)
+);
+
+create table invoices(
+    id int identity(1,1) primary key,
+    orderid int,
+    date_ date,
+    addressid int,
+    cargoficheno nvarchar(50),
+    totalprice float,
+    foreign key (orderid) references orders(id),
+    foreign key (addressid) references adress(id)
+);
+
+create table invoicedetails(
+    id int identity(1,1) primary key,
+    invoiceid int,
+    orderdetailid int,
+    itemid int,
+    amount int,
+    unitprice float,
+    linetotal float,
+    foreign key (invoiceid) references invoices(id),
+    foreign key (orderdetailid) references orderdetails(id),
+    foreign key (itemid) references items(id)
+);
+
+create table payments(
+    id int identity(1,1) primary key,
+    orderid int,
+    paymenttype nvarchar(50),
+    date_ date,
+    isok bit,
+    approvecode nvarchar(50),
+    paymenttotal float,
+    foreign key (orderid) references orders(id)
+);
